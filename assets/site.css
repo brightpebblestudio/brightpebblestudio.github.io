@@ -1,0 +1,62 @@
+@font-face {
+  font-family: Rubik;
+  src: url(/assets/rubik.woff2) format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+:root { --blue: #2340e8; --ink: #111a4d; --sun: #ffd23c; --edge: clamp(16px, 4vw, 56px); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; font: 400 1.0625rem/1.5 Rubik, system-ui, sans-serif; color: #fff; background: var(--blue); }
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
+
+.home header, .home main, .home footer { max-width: 1240px; margin: 0 auto; padding-inline: var(--edge); }
+.home header { padding-block: clamp(28px, 5vw, 64px) clamp(24px, 3.5vw, 44px); }
+.home h1 { margin: 0; font-size: clamp(2.5rem, 7.6vw, 6rem); font-weight: 900; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+.home h1 img { width: .85em; height: .85em; margin-right: .18em; vertical-align: -.08em; }
+.home header p { margin: 18px 0 0; font-size: 1.25rem; max-width: 34em; }
+
+.card { display: flex; flex-direction: column; height: 100%; background: #fff; color: var(--ink); border-radius: 22px; overflow: hidden; text-decoration: none; }
+.cover { display: block; aspect-ratio: 16 / 10; background: var(--ink); overflow: hidden; }
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease-out; }
+.card:hover img { transform: scale(1.03); }
+.info { display: flex; flex-direction: column; align-items: flex-start; flex: 1; gap: 6px; padding: 20px 22px 22px; }
+.name { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+.tagline { padding-bottom: 12px; }
+.play { margin-top: auto; padding: 10px 26px; border-radius: 99px; background: var(--sun); font-weight: 700; }
+.card:hover .play { background: var(--ink); color: #fff; }
+
+.featured { padding-bottom: 72px; }
+.featured .card { height: auto; }
+.featured .name { font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+.featured .tagline { font-size: 1.1875rem; }
+.featured .play { font-size: 1.25rem; padding: 14px 40px; }
+.more { display: grid; gap: 28px; padding-top: 32px; }
+.more p { margin: 0; font-size: 1.125rem; max-width: 36em; }
+.facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 16px 0 0; padding: 0; font-weight: 700; color: var(--sun); }
+.screens { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.screens img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+@media (min-width: 760px) {
+  .featured .card { flex-direction: row; }
+  .featured .cover { flex: 1.9; }
+  .featured .info { justify-content: center; padding: 36px; gap: 14px; }
+  .featured .play { margin-top: 0; }
+  .more { grid-template-columns: 1fr 1.9fr; gap: 40px; }
+}
+.games { list-style: none; margin: 0; padding: 0 0 72px; display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.home footer { padding-block: 0 56px; font-size: 1.125rem; }
+
+.playing { background: var(--ink); }
+.playing nav { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 7px var(--edge); font-weight: 600; }
+.playing button { font: inherit; padding: 8px 18px; border: 0; border-radius: 99px; background: var(--sun); color: var(--ink); cursor: pointer; }
+.playing button[hidden] { display: none; }
+.stage { --h: calc(100dvh - 64px); margin: 0 auto; background: #000; }
+.stage.landscape, .stage.any { aspect-ratio: 16 / 9; width: min(100%, var(--h) * 16 / 9); }
+.stage.portrait { aspect-ratio: 9 / 16; width: min(100%, var(--h) * 9 / 16); }
+@media (max-aspect-ratio: 1/1) { .stage.any { aspect-ratio: auto; width: 100%; height: var(--h); } }
+.stage:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; }
+.stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.about { max-width: 720px; margin: 0 auto; padding: 32px var(--edge) 64px; }
+.about h1 { margin: 0 0 8px; font-size: 2rem; font-weight: 800; line-height: 1.1; }
+@media (prefers-reduced-motion: reduce) { .cover img { transition: none; } }
